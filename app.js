@@ -1315,7 +1315,7 @@ function renderAdminDashboard() {
       <section class="section wrap" style="padding-top:32px;">
         <div class="admin-card" style="max-width:430px;margin:16px auto 32px;padding:26px;" data-form-handler="handleAdminLoginSubmit">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <span class="us-pill">OPSI 2 · PORTAL ADMIN (#/admin)</span>
+            <span class="us-pill">PORTAL ADMIN</span>
             <a href="#/" style="font-size:0.78rem;color:var(--muted);font-weight:700;">← Beranda</a>
           </div>
           <h1 style="font-family:var(--font-serif);font-size:1.5rem;color:var(--text);margin-bottom:4px;">Login Khusus Admin EO</h1>
@@ -2798,6 +2798,11 @@ window.logoutUser = async function() { stopCameraScanner(); stopPaymentTimer();
   navigateTo('#/');
 };
 
+window.openAdminPortalFromModal = function() {
+  closeModal();
+  navigateTo('#/admin');
+};
+
 window.openAuthModal = function() {
   const root = document.getElementById('modal-root');
   if (!root) return;
@@ -2811,26 +2816,26 @@ window.openAuthModal = function() {
   `;
   root.innerHTML = `
     <div class="modal-backdrop" id="auth-backdrop">
-      <div class="modal-box" style="max-width:400px;text-align:center;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <span class="us-pill">OPSI 2 · LOGIN PENGUNJUNG</span>
+      <div class="modal-box" style="max-width:380px;text-align:center;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span class="us-pill">MASUK AKUN</span>
           <button type="button" class="btn btn-ghost btn-sm" style="padding:4px 10px;" onclick="closeModal()">✕</button>
         </div>
-        <h3 style="font-family:var(--font-serif);font-size:1.5rem;color:var(--text);margin-bottom:6px;">Masuk ke Sougen Creative</h3>
+        <h3 style="font-family:var(--font-serif);font-size:1.45rem;color:var(--text);margin-bottom:6px;">Sougen Creative</h3>
         <p style="font-size:0.84rem;color:var(--muted);margin-bottom:18px;">
-          Cukup satu klik dengan akun Google Anda untuk membeli tiket acara, menyewa booth, dan menyimpan E-Ticket QR.
+          Masuk dengan Google untuk beli tiket, sewa booth, dan E-Ticket.
         </p>
 
-        <button type="button" class="btn btn-google" style="height:46px;font-size:0.92rem;" onclick="handleGoogleOAuth()">
+        <button type="button" class="btn btn-google" style="height:44px;font-size:0.9rem;" onclick="handleGoogleOAuth()">
           ${googleIconSvg}
           <span>Lanjutkan dengan Google</span>
         </button>
 
-        <div style="margin-top:14px;padding:10px 12px;border:1px dashed var(--line-strong);border-radius:12px;background:#F8FAFC;">
-          <button type="button" class="btn btn-ghost btn-sm" style="width:100%;" onclick="handleGoogleOAuth('user@gmail.com')">
-            👤 Masuk Cepat Demo Pengunjung (user@gmail.com)
-          </button>
-        </div>
+        <div class="auth-divider">khusus panitia</div>
+
+        <button type="button" class="btn btn-tosca" style="width:100%;height:42px;font-size:0.86rem;" onclick="openAdminPortalFromModal()">
+          🛡️ Masuk Akun Admin
+        </button>
       </div>
     </div>
   `;
@@ -3124,3 +3129,4 @@ if (document.readyState === 'loading') {
 } else {
   bootstrapFromServer();
 }
+Refining modal layout and admin credentials
