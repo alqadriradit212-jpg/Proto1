@@ -3126,4 +3126,3 @@ if (document.readyState === 'loading') {
 } else {
   bootstrapFromServer();
 }
-Adjusting the quick-access demo button label
